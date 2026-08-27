@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #071525;
+  --ink: #0b1f3a;
+  --cyan: #19d4ff;
+  --amber: #f5b942;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #071525;
+  color: #e8eef7;
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+}
+
+.mesh {
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(25, 212, 255, 0.18), transparent 55%),
+    radial-gradient(900px 400px at 90% 0%, rgba(245, 185, 66, 0.12), transparent 50%),
+    linear-gradient(180deg, #071525 0%, #0b1f3a 55%, #071525 100%);
+}
+
+.glass {
+  background: rgba(8, 24, 44, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
