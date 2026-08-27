@@ -16,7 +16,8 @@ export function ContactForm() {
     setError(null);
     setFieldErrors({});
 
-    const form = new FormData(event.currentTarget);
+    const formEl = event.currentTarget;
+    const form = new FormData(formEl);
     const payload = {
       name: String(form.get("name") ?? ""),
       email: String(form.get("email") ?? ""),
@@ -46,7 +47,7 @@ export function ContactForm() {
 
       setTicketId(data.ticketId ?? null);
       setStatus("done");
-      event.currentTarget.reset();
+      formEl.reset();
     } catch {
       setError("Network error — please try again");
       setStatus("error");
