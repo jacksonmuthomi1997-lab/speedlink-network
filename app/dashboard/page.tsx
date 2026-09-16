@@ -7,6 +7,14 @@ import { DEMO_CUSTOMER } from "@/lib/auth";
 import type { BillingSnapshot } from "@/lib/billing";
 import { formatKes, getPlan } from "@/lib/plans";
 
+function formatIsoDate(iso: string) {
+  return new Date(`${iso}T00:00:00.000Z`).toLocaleDateString("en-KE", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 export default function DashboardPage() {
   const router = useRouter();
   const [ready, setReady] = useState(false);
@@ -64,7 +72,7 @@ export default function DashboardPage() {
             {billing
               ? billing.amountDueKes > 0
                 ? "Open invoice on Home 100"
-                : `All paid up · next invoice ${billing.nextInvoiceOn}`
+                : `All paid up · next invoice ${formatIsoDate(billing.nextInvoiceOn)}`
               : "Checking your account…"}
           </p>
           <Link href="/billing" className="mt-6 inline-block text-sm text-cyan-300">

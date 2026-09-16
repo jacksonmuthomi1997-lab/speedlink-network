@@ -206,39 +206,27 @@ export function BillingPortal() {
 
       <section className="glass mt-8 rounded-3xl p-6">
         <h2 className="font-display text-xl">Invoices</h2>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[32rem] text-left text-sm">
-            <thead className="text-slate-400">
-              <tr>
-                <th className="pb-3 font-medium">Invoice</th>
-                <th className="pb-3 font-medium">Period</th>
-                <th className="pb-3 font-medium">Due</th>
-                <th className="pb-3 font-medium">Amount</th>
-                <th className="pb-3 font-medium">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {billing.invoices.map((invoice) => (
-                <tr key={invoice.id} className="border-t border-white/10">
-                  <td className="py-3">{invoice.id}</td>
-                  <td className="py-3 text-slate-300">
-                    {formatDate(invoice.periodStart)} – {formatDate(invoice.periodEnd)}
-                  </td>
-                  <td className="py-3">{formatDate(invoice.dueDate)}</td>
-                  <td className="py-3">{formatKes(invoice.amountKes)}</td>
-                  <td className={`py-3 capitalize ${statusClass(invoice.displayStatus)}`}>
-                    {invoice.displayStatus}
-                    {invoice.receipt ? (
-                      <span className="block text-xs text-slate-400">
-                        {invoice.receipt}
-                      </span>
-                    ) : null}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ul className="mt-4 divide-y divide-white/10">
+          {billing.invoices.map((invoice) => (
+            <li
+              key={invoice.id}
+              className="grid gap-1 py-4 sm:grid-cols-[8.5rem_1fr_auto] sm:items-center sm:gap-4"
+            >
+              <div>
+                <p className="font-medium">{invoice.id}</p>
+                <p className={`text-sm capitalize ${statusClass(invoice.displayStatus)}`}>
+                  {invoice.displayStatus}
+                  {invoice.receipt ? ` · ${invoice.receipt}` : ""}
+                </p>
+              </div>
+              <p className="text-sm text-slate-300">
+                {formatDate(invoice.periodStart)} – {formatDate(invoice.periodEnd)}
+                <span className="block text-slate-400">Due {formatDate(invoice.dueDate)}</span>
+              </p>
+              <p className="text-sm sm:text-right">{formatKes(invoice.amountKes)}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="glass mt-8 rounded-3xl p-6">

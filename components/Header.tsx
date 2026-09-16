@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const links = [
   { href: "/", label: "Home" },
@@ -15,6 +15,11 @@ const links = [
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    setSignedIn(sessionStorage.getItem("speedlink-session") === "1");
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#071525]/80 backdrop-blur-xl">
@@ -44,7 +49,7 @@ export function Header() {
             </Link>
           ))}
           <Link
-            href="/login"
+            href={signedIn ? "/dashboard" : "/login"}
             className="rounded-full bg-cyan-400 px-4 py-2 text-sm font-semibold text-[#071525] hover:bg-cyan-300"
           >
             My account
@@ -76,7 +81,7 @@ export function Header() {
               </Link>
             ))}
             <Link
-              href="/login"
+              href={signedIn ? "/dashboard" : "/login"}
               className="rounded-full bg-cyan-400 px-4 py-2 text-center text-sm font-semibold text-[#071525]"
               onClick={() => setOpen(false)}
             >
