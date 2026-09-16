@@ -1,6 +1,6 @@
 # Speedlink Network
 
-Fiber and wireless internet site for Speedlink Network, including a public marketing site, support form, customer login, and JSON APIs.
+Fiber and wireless internet site for Speedlink Network, including a public marketing site, support form, customer login, billing (invoices + M-Pesa), and JSON APIs.
 
 ## What was broken
 
@@ -35,6 +35,8 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Demo login: `customer@speedlink.network` / `speedlink`.
 
+Customer billing lives at `/billing`. The demo account (`SL-20418`, Home 100) has an open September invoice of **KES 3,499**, payable with a simulated M-Pesa STK push.
+
 ## API
 
 | Method | Path | Expected success | Expected failure |
@@ -44,4 +46,6 @@ Demo login: `customer@speedlink.network` / `speedlink`.
 | GET | `/api/plans/:id` | 200 | 404 if the plan does not exist |
 | POST | `/api/contact` | 201 | 400 if the body is invalid |
 | POST | `/api/auth/login` | 200 | 400/401 |
+| GET | `/api/billing` | 200 | 404 if the account does not exist |
+| POST | `/api/billing/pay` | 200 | 400 invalid body, 404 missing invoice, 409 already paid |
 | * | `/api/*` unknown | — | 404 |

@@ -34,6 +34,10 @@ export function unauthorized(message = "Invalid credentials"): HttpError {
   return new HttpError(401, message);
 }
 
+export function conflict(message: string): HttpError {
+  return new HttpError(409, message);
+}
+
 function readStatus(error: unknown): number | undefined {
   if (!error || typeof error !== "object") return undefined;
   const candidate = error as { status?: unknown; statusCode?: unknown };

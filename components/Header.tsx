@@ -9,6 +9,7 @@ const links = [
   { href: "/plans", label: "Plans" },
   { href: "/about", label: "Coverage" },
   { href: "/support", label: "Support" },
+  { href: "/billing", label: "Billing" },
 ];
 
 export function Header() {

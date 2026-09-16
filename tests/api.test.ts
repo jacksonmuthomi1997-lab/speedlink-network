@@ -43,4 +43,18 @@ describe("live API status codes", { skip: !BASE }, () => {
     });
     assert.equal(status, 401);
   });
+
+  it("billing for an unknown account is 404 not 500", async () => {
+    const { status } = await probe("/api/billing?account=SL-00000");
+    assert.equal(status, 404);
+  });
+
+  it("billing pay with invalid JSON is 400 not 500", async () => {
+    const { status } = await probe("/api/billing/pay", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "not-json",
+    });
+    assert.equal(status, 400);
+  });
 });

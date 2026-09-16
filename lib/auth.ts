@@ -5,6 +5,7 @@ export const DEMO_CUSTOMER = {
   accountNumber: "SL-20418",
   planId: "home-100",
   address: "Kayole Junction, Nairobi",
+  phone: "0712345678",
 };
 
 export function authenticate(email: string, password: string) {

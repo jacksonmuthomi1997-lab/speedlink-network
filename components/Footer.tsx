@@ -23,6 +23,7 @@ export function Footer() {
           <div className="mt-3 flex flex-col gap-2 text-sm text-slate-400">
             <Link href="/login">Customer login</Link>
             <Link href="/dashboard">Dashboard</Link>
+            <Link href="/billing">Billing</Link>
             <a href="mailto:support@speedlink.network">support@speedlink.network</a>
           </div>
         </div>
